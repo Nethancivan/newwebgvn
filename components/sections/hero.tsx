@@ -14,8 +14,6 @@ export function Hero() {
         <div className={styles.art}>
           <figure className={styles.portrait}>
             <EditorialImage image={heroMedia} sizes="(max-width: 767px) calc(100vw - 44px), (max-width: 1100px) 48vw, 600px" eager />
-          </figure>
-          <BrandLogo className={styles.signature} eager />
         </div>
         <div className={styles.support}>
           <p>{hero.description}</p>
