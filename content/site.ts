@@ -90,7 +90,7 @@ export const pillars: readonly Pillar[] = [
         description:
           "Khảo sát bối cảnh, phân tích công chúng, hệ thống hóa tư liệu và xác định câu chuyện văn hóa phù hợp với mục tiêu truyền thông.",
         deliverables:
-          "Hồ sơ chất liệu văn hóa, báo cáo nghiên cứu, định hướng công chúng.",
+          "Hồ sơ chất liệu văn hóa, báo cáo nghiên cứu.",
       },
       {
         id: "ra-soat-phap-ly",
