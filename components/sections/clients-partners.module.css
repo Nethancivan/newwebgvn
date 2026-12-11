@@ -1,0 +1,223 @@
+.section {
+  background: var(--background-light);
+  color: var(--text-dark);
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.375rem, 3vw, 2.25rem) var(--gap);
+  margin-bottom: clamp(2.5rem, 6vw, 6rem);
+}
+
+.eyebrow {
+  grid-column: 1 / 4;
+  margin-block: 0.65rem 0;
+}
+
+.heading .title {
+  grid-column: 4 / -1;
+  margin: 0;
+}
+
+.title span {
+  display: block;
+}
+
+.description {
+  grid-column: 4 / -1;
+  max-inline-size: 48ch;
+  color: var(--secondary-text);
+}
+
+.marquee {
+  --logo-width: clamp(6.5rem, 12vw, 10.75rem);
+  --logo-height: clamp(2.625rem, 5.6vw, 4.75rem);
+  --logo-space: clamp(2rem, 5.25vw, 6rem);
+  --rule: rgb(16 16 16 / 14%);
+  position: relative;
+}
+
+.motionInput,
+.motionLabel {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.controls h3 {
+  font: 600 clamp(1.25rem, 2.3vw, 2rem)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.band {
+  background: var(--background-white);
+  border-block: 1px solid var(--rule);
+}
+
+.window {
+  max-inline-size: 100rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.row {
+  overflow: hidden;
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--rule);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.duplicate {
+  display: none;
+}
+
+.cell {
+  inline-size: calc(var(--logo-width) + var(--logo-space));
+  padding: clamp(1.25rem, 3.1vw, 2.5rem) calc(var(--logo-space) / 2);
+}
+
+.cell img {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--logo-height);
+  object-fit: contain;
+}
+
+@media (max-width: 1199px) {
+  .eyebrow {
+    grid-column: 1 / 3;
+  }
+
+  .heading .title,
+  .description {
+    grid-column: 3 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .heading {
+    row-gap: 1.375rem;
+  }
+
+  .eyebrow,
+  .heading .title,
+  .description {
+    grid-column: 1 / -1;
+    margin-block: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motionInput {
+    display: block;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .motionLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .motionInput:focus-visible + .controls .motionLabel {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+
+  .switch {
+    display: flex;
+    align-items: center;
+    inline-size: 2.125rem;
+    block-size: 1.1875rem;
+    border: 1px solid var(--text-dark);
+    border-radius: 99rem;
+    padding-inline: 0.1875rem;
+    background: var(--background-white);
+    color: var(--text-dark);
+    transition: background-color 180ms, color 180ms;
+  }
+
+  .switch::before {
+    content: "";
+    inline-size: 0.6875rem;
+    block-size: 0.6875rem;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 180ms;
+  }
+
+  .motionInput:checked + .controls .switch {
+    border-color: var(--brand-primary);
+    background: var(--brand-primary);
+    color: var(--text-light);
+  }
+
+  .motionInput:checked + .controls .switch::before {
+    transform: translateX(0.875rem);
+  }
+
+  .track {
+    display: flex;
+    inline-size: max-content;
+    animation: scroll var(--duration, 48s) linear infinite paused;
+  }
+
+  .motionInput:checked ~ .band .track {
+    animation-play-state: running;
+  }
+
+  .row:nth-child(2) .track {
+    animation-direction: reverse;
+  }
+
+  .list {
+    flex: 0 0 auto;
+    min-inline-size: min(100vw, 100rem);
+    min-inline-size: 100cqi;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+  }
+
+  .duplicate {
+    display: flex;
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .motionInput:checked ~ .band:hover .track {
+    animation-play-state: paused;
+  }
+}
