@@ -25,7 +25,7 @@ export function Contact() {
             </a>
           </address>
           <nav className={styles.social} aria-labelledby="contact-social-title" data-reveal="up" data-reveal-order={3}>
-            <p className="eyebrow" id="contact-social-title">Kết nối với GVN</p>
+            <p className="eyebrow" id="contact-social-title">Kết nối với GOVIETNAMEZE</p>
             <ul>
               {socialLinks.map(({ id, name, href }) => (
                 <li key={id}>
