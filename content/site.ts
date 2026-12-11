@@ -271,19 +271,38 @@ export const contact = {
     "Bạn đang phát triển một dự án văn hóa, tìm kiếm chất liệu sáng tạo hay cần một đối tác triển khai? Hãy chia sẻ đề bài của bạn với GVN.",
 };
 
+export const socialLinks = [
+  { id: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/govietnameze' },
+  { id: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/govietnameze/' },
+  { id: 'threads', name: 'Threads', href: 'https://www.threads.com/@govietnameze' },
+];
+
+const postalAddress = {
+  streetAddress: 'Tầng 2, số 02 Song Hành, Phường Bình Trưng',
+  addressLocality: 'Thành phố Hồ Chí Minh',
+  addressCountry: 'VN',
+};
+
 export const company = {
   name: "GOVIETNAMEZE",
+  alternateName: 'GVN',
   legalName: "CÔNG TY TNHH TRUYỀN THÔNG VÀ QUẢNG BÁ VĂN HÓA GOVIETNAMEZE",
   internationalName: "GOVIETNAMEZE CULTURAL MEDIA AND PROMOTION COMPANY LIMITED",
   shortName: "GOVIETNAMEZE CO., LTD",
   taxCode: "0319327338",
-  address: "Tầng 2, số 02 Song Hành, Phường Bình Trưng, Thành phố Hồ Chí Minh, Việt Nam.",
+  address: `${postalAddress.streetAddress}, ${postalAddress.addressLocality}, Việt Nam.`,
+  postalAddress,
   email: "contact@govietnameze.vn",
   phone: "0356437530",
   phoneInternational: "+84356437530",
 };
 
 export const seo = {
-  title: "GOVIETNAMEZE | Tư vấn văn hóa, truyền thông & sáng tạo",
-  description: hero.description,
+  language: 'vi-VN',
+  locale: 'vi_VN',
+  title: 'GOVIETNAMEZE | Truyền thông sáng tạo di sản',
+  description: 'GOVIETNAMEZE cung cấp giải pháp tư vấn văn hóa, chiến lược truyền thông, phát triển dự án di sản, sản xuất nội dung và ứng dụng công nghệ sáng tạo.',
+  openGraphTitle: 'GOVIETNAMEZE | Di sản. Công nghệ. Sáng tạo.',
+  twitterTitle: 'GOVIETNAMEZE — Di sản. Công nghệ. Sáng tạo.',
+  socialDescription: 'Kết nối giá trị di sản với công chúng đương đại thông qua nghiên cứu, chiến lược, sáng tạo và công nghệ.',
 };

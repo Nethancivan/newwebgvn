@@ -1,12 +1,6 @@
-import { company, contact } from '@/content/site';
+import { company, contact, socialLinks } from '@/content/site';
 import { Arrow } from '@/components/ui/common';
 import styles from './contact.module.css';
-
-const socialLinks = [
-  { id: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/govietnameze' },
-  { id: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/govietnameze/' },
-  { id: 'threads', name: 'Threads', href: 'https://www.threads.com/@govietnameze' },
-];
 
 export function Contact() {
   return (

@@ -5,37 +5,35 @@ import { socialImage } from '@/content/media';
 import { siteUrl } from '@/content/site-url';
 import './globals.css';
 
-const shareImages = siteUrl ? [{
-  url: new URL(socialImage, siteUrl), width: 1200, height: 630, alt: 'GOVIETNAMEZE',
-}] : undefined;
+const { path, ...shareImage } = socialImage;
+const shareImages = [{ ...shareImage, url: new URL(path, siteUrl).href }];
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl,
   title: seo.title,
   description: seo.description,
-  alternates: siteUrl ? { canonical: siteUrl } : undefined,
+  alternates: { canonical: siteUrl.href },
+  robots: { index: true, follow: true },
   applicationName: company.name,
-  icons: { apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] },
   openGraph: {
     type: 'website',
-    locale: 'vi_VN',
+    locale: seo.locale,
     siteName: company.name,
-    title: seo.title,
-    description: seo.description,
-    url: siteUrl,
+    title: seo.openGraphTitle,
+    description: seo.socialDescription,
+    url: siteUrl.href,
     images: shareImages,
   },
   twitter: {
-    card: shareImages ? 'summary_large_image' : 'summary',
-    title: seo.title,
-    description: seo.description,
+    card: 'summary_large_image',
+    title: seo.twitterTitle,
+    description: seo.socialDescription,
     images: shareImages,
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang={seo.language}>
       <body>{children}</body>
     </html>
   );

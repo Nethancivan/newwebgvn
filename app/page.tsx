@@ -5,28 +5,39 @@ import { About, Approach, Expertise, SelectedWorks } from '@/components/sections
 import { ClientsPartners } from '@/components/sections/clients-partners';
 import { Contact } from '@/components/sections/contact';
 import { SectionMotion } from '@/components/ui/section-motion';
-import { brandLogo } from '@/content/media';
-import { company, seo } from '@/content/site';
+import { company, seo, socialLinks } from '@/content/site';
 import { siteUrl } from '@/content/site-url';
 
 export const revalidate = 86400;
 
-const organization = {
+const organizationId = new URL('#organization', siteUrl).href;
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: company.name,
-  legalName: company.legalName,
-  alternateName: [company.shortName, company.internationalName],
-  taxID: company.taxCode,
-  description: seo.description,
-  email: company.email,
-  telephone: company.phoneInternational,
-  address: company.address,
-  ...(siteUrl && {
-    '@id': new URL('#organization', siteUrl).href,
-    url: siteUrl.href,
-    logo: new URL(brandLogo.src, siteUrl).href,
-  }),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': new URL('#website', siteUrl).href,
+      name: company.name,
+      alternateName: company.alternateName,
+      url: siteUrl.href,
+      inLanguage: seo.language,
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: company.name,
+      alternateName: company.alternateName,
+      legalName: company.legalName,
+      url: siteUrl.href,
+      description: seo.description,
+      email: company.email,
+      telephone: company.phoneInternational,
+      taxID: company.taxCode,
+      address: { '@type': 'PostalAddress', ...company.postalAddress },
+      sameAs: socialLinks.map(({ href }) => href),
+    },
+  ],
 };
 
 export default function Page() {
@@ -45,7 +56,7 @@ export default function Page() {
       </main>
       <Footer />
       <SectionMotion />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
     </>
   );
 }

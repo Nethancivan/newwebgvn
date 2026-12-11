@@ -24,9 +24,9 @@ npm run start
 
 ## Cấu hình tên miền
 
-Khi có tên miền production đã xác nhận, đặt biến môi trường `SITE_URL` thành origin được triển khai, gồm giao thức và hostname. Có thể đặt biến trong `.env.local` hoặc trong môi trường build của nền tảng hosting. Giá trị này cung cấp URL chuẩn, URL Open Graph, URL trong dữ liệu có cấu trúc và sitemap. `/robots.txt` luôn có sẵn.
+Canonical, Open Graph, dữ liệu có cấu trúc và sitemap dùng `https://www.govietnameze.vn/` từ `content/site-url.ts`. Các alias trong `next.config.ts` chuyển hướng 308 về tên miền chính khi request tới ứng dụng này. `/robots.txt` khai báo sitemap của tên miền chính.
 
-Khi có biểu tượng GVN chính thức cho kích thước nhỏ, thay route `app/favicon.ico/route.ts` bằng tệp `app/favicon.ico` và khai báo thêm kích thước PNG trong metadata nếu có.
+Khi có logo mark GVN chính thức, thay route `app/favicon.ico/route.ts` bằng favicon thật và khai báo các kích thước icon trong root metadata. Ảnh chia sẻ tĩnh nằm tại `public/og-image.jpg`.
 
 ## Cập nhật nội dung
 

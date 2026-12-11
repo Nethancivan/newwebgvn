@@ -4,6 +4,6 @@ import { siteUrl } from '@/content/site-url';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: siteUrl ? new URL('/sitemap.xml', siteUrl).href : undefined,
+    sitemap: new URL('/sitemap.xml', siteUrl).href,
   };
 }

@@ -36,4 +36,10 @@ export const projectMedia = {
   'go-chau-thien-hoi': media('go-chau-thien-hoi', 680, 1360, 904, 'Người tham gia nghi lễ trong không gian thờ tự tại Gõ Chầu Thiên Hội'),
 };
 
-export const socialImage = '/assets/brand/og-govietnameze.jpg';
+export const socialImage = {
+  path: '/og-image.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'GOVIETNAMEZE — Văn hóa bắt đầu từ những điều ta nhìn thấy.',
+};
