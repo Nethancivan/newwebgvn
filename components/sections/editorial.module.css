@@ -8,6 +8,12 @@
 .statement { grid-column: 9 / -1; align-self: center; padding-left: clamp(6px, 2.4vw, 40px); font: 600 clamp(25px, 2.7vw, 44px)/1.16 var(--font-display); letter-spacing: -.044em; }
 .statement::before { content: ''; display: block; width: 39px; height: 40px; margin-bottom: 30px; background: url('/assets/brand/gvn-pattern-cross.png') center / contain no-repeat; }
 .statement span { display: block; margin-bottom: 8px; }
+.values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(52px, 7vw, 104px); border-top: 1px solid var(--rule); }
+.value { padding: clamp(24px, 3.5vw, 46px) clamp(30px, 5vw, 84px) 0 0; }
+.value + .value { border-left: 1px solid var(--rule); padding-inline: clamp(30px, 5vw, 84px) 0; }
+.value :global(.eyebrow) { color: var(--brand-primary); }
+.value h3 { margin-block: 10px 13px; font: 600 clamp(31px, 3.6vw, 54px)/1.05 var(--font-display); letter-spacing: -.045em; }
+.value p:last-child { max-width: 44ch; color: var(--secondary-text); }
 
 .expertise { padding-top: 0; }
 .expertise > div { position: relative; padding-top: clamp(65px, 7.5vw, 112px); }
@@ -19,19 +25,23 @@
 .pillarIntro h3 { margin-block: 13px 15px; font: 600 clamp(41px, 5vw, 79px)/1 var(--font-display); letter-spacing: -.055em; }
 .pillarIntro p:last-child { max-width: 27ch; color: var(--secondary-text); }
 .services { grid-column: 6 / -1; }
-.service { border-bottom: 1px solid var(--rule); }
+.service { border-bottom: 1px solid var(--rule); transition: border-color var(--motion-fast); }
+.service:focus-within, .service:hover { border-bottom-color: var(--brand-primary); }
 .service:first-child { border-top: 1px solid var(--rule); }
-.service summary { display: grid; grid-template-columns: 30px 1fr 22px; align-items: center; gap: clamp(10px, 1.5vw, 24px); min-height: 64px; padding: 13px 2px; list-style: none; cursor: pointer; }
+.service summary { display: grid; grid-template-columns: 30px 1fr 22px; align-items: center; gap: clamp(10px, 1.5vw, 24px); min-height: 64px; padding: 13px 2px; list-style: none; cursor: pointer; transition: color var(--motion-fast); }
 .service summary::-webkit-details-marker { display: none; }
-.service summary:hover, .service[open] summary { color: var(--brand-primary); }
+.service summary:hover, .service details[open] summary { color: var(--brand-primary); }
 .serviceNumber { font-size: 12px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
 .serviceTitle { font: 600 clamp(20px, 2vw, 29px)/1.2 var(--font-display); letter-spacing: -.025em; }
 .serviceToggle { position: relative; width: 17px; height: 17px; justify-self: center; }
 .serviceToggle::before, .serviceToggle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 13px; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
 .serviceToggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
-.service[open] .serviceToggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.service details[open] .serviceToggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.service details[open] .serviceBody { animation: service-open 240ms var(--motion-ease) both; }
 .serviceBody { display: grid; gap: 12px; padding: 0 24px 23px calc(32px + clamp(10px, 1.5vw, 24px)); color: var(--secondary-text); font-size: 15px; }
 .serviceBody strong { display: block; color: var(--text-dark); }
+.mobileServiceDescription { display: none; }
+@keyframes service-open { from { opacity: .74; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .expertiseCta { margin-top: 31px; }
 
 .works { background: var(--background-dark); color: var(--text-light); }
@@ -41,8 +51,8 @@
 .project { position: relative; align-items: center; padding-block: 25px; border-top: 1px solid #ffffff42; }
 .project + .project { margin-top: clamp(28px, 6vw, 86px); }
 .projectImage { grid-column: 1 / 9; grid-row: 1; aspect-ratio: 1.6; overflow: hidden; }
-.projectImage img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.21,.65,.21,1); }
-.projectImage:hover img { transform: scale(1.03); }
+.projectImage img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-normal) var(--motion-ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .projectImage:hover img { transform: scale(1.02); } }
 .projectText { grid-column: 9 / -1; grid-row: 1; padding-inline: clamp(8px, 2vw, 32px) 0; }
 .project:nth-child(even) .projectImage { grid-column: 6 / -1; aspect-ratio: 4 / 3; }
 .project:nth-child(even) .projectText { grid-column: 1 / 6; padding-inline: 0 clamp(8px, 2vw, 32px); }
@@ -77,10 +87,14 @@
   .aboutImage { aspect-ratio: 1.35; }
   .statement { margin-top: 29px; padding-left: 0; }
   .statement::before { width: 29px; height: 29px; margin-bottom: 17px; }
+  .values { grid-template-columns: 1fr; gap: 27px; }
+  .value, .value + .value { padding: 21px 0 0; }
+  .value + .value { border-left: 0; border-top: 1px solid var(--rule); }
   .pillar { row-gap: 22px; }
   .pillarIntro h3 { margin-block: 8px 12px; }
   .service summary { grid-template-columns: 24px 1fr 18px; }
   .serviceBody { padding-left: 34px; }
+  .service details:not([open]) + .mobileServiceDescription { display: block; padding: 0 24px 17px 34px; color: var(--secondary-text); font-size: 15px; }
   .project { align-items: start; row-gap: 23px; padding-block: 16px 31px; }
   .project + .project { margin-top: 13px; }
   .project:nth-child(even) .projectImage { aspect-ratio: 1.6; }

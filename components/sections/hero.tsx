@@ -1,6 +1,7 @@
 import { hero } from '@/content/site';
 import { heroMedia } from '@/content/media';
-import { Arrow, BrandLogo, EditorialImage } from '@/components/ui/common';
+import { Arrow } from '@/components/ui/common';
+import DitherVeil from '@/components/ui/dither-veil';
 import styles from './hero.module.css';
 
 export function Hero() {
@@ -11,9 +12,8 @@ export function Hero() {
         <h1 id="hero-title" className={styles.title}>
           {hero.heading.map((line, index) => <span key={line}>{index > 0 && ' '}{line}</span>)}
         </h1>
-        <div className={styles.art}>
-          <figure className={styles.portrait}>
-            <EditorialImage image={heroMedia} sizes="(max-width: 767px) calc(100vw - 44px), (max-width: 1100px) 48vw, 600px" eager />
+        <div className={`hero-veil ${styles.art}`}>
+          <DitherVeil {...heroMedia} />
         </div>
         <div className={styles.support}>
           <p>{hero.description}</p>

@@ -2,14 +2,15 @@
   position: sticky;
   z-index: 10;
   top: 0;
-  background: #100d15;
+  background: var(--background-dark);
   color: var(--text-light);
   border-bottom: 1px solid #ffffff21;
 }
 
 .headerInner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: calc(var(--header-height) - 1px); }
 .brand, .footerBrand { display: block; }
-.brand img { width: 121px; height: auto; }
+.brand img { width: 121px; height: auto; animation: logo-reveal var(--motion-slow) var(--motion-ease) both; }
+@keyframes logo-reveal { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .desktopNav { display: flex; align-items: center; gap: clamp(20px, 3vw, 50px); margin-left: auto; margin-right: clamp(5px, 2vw, 34px); }
 .desktopNav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
 .desktopNav a:hover, .footer a:hover { color: var(--brand-yellow); }
@@ -44,7 +45,7 @@
   .menuToggle, .menuClose { margin: 0; display: grid; width: 44px; height: 44px; place-content: center; gap: 6px; padding: 0; color: var(--text-light); border: 1px solid #ffffff70; background: transparent; cursor: pointer; }
   .menuToggle span { display: block; width: 18px; height: 1px; background: currentColor; }
   .dialog[open] { position: fixed; inset: 0; display: block; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: auto; color: var(--text-light); border: 0; background: linear-gradient(154deg, #171026 30%, var(--brand-primary)); }
-  .dialog::backdrop { background: #100d15; }
+  .dialog::backdrop { background: var(--background-dark); }
   .menuInner { padding-top: 12px; padding-bottom: 38px; }
   .menuClose { justify-self: end; margin-left: auto; font: 400 32px/1 var(--font-body); }
   .menuInner nav { display: grid; margin-block: clamp(65px, 16svh, 152px) 35px; border-bottom: 1px solid #ffffff70; }

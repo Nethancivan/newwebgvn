@@ -53,7 +53,7 @@ export function MobileMenu() {
           <button className={styles.menuClose} type="button" onClick={() => closeMenu()} aria-label="Đóng menu">×</button>
           <nav aria-label="Điều hướng trên thiết bị di động">
             {navigation.map(({ href, label }) => (
-              <a key={href} href={href} lang="en" onClick={() => closeMenu(href)}>{label}<Arrow /></a>
+              <a key={href} href={href} onClick={() => closeMenu(href)}>{label}<Arrow /></a>
             ))}
           </nav>
           <a className="button button-yellow" href={hero.contactCta.href} onClick={() => closeMenu(hero.contactCta.href)}>

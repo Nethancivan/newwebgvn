@@ -1,8 +1,8 @@
 export const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Works", href: "#works" },
-  { label: "Contact", href: "#contact" },
+  { label: "Giới thiệu", href: "#about" },
+  { label: "Dịch vụ", href: "#expertise" },
+  { label: "Dự án", href: "#works" },
+  { label: "Liên hệ", href: "#contact" },
 ] as const;
 
 export const hero = {
@@ -21,6 +21,16 @@ export const about = {
     "GOVIETNAMEZE hoạt động tại giao điểm giữa di sản, công nghệ và sáng tạo. Chúng tôi đồng hành cùng doanh nghiệp, tổ chức và cộng đồng trong việc nghiên cứu, diễn giải và phát triển những giá trị văn hóa thành nội dung, trải nghiệm và giải pháp truyền thông phù hợp với đời sống hôm nay.",
   statement:
     "Từ tư liệu thành câu chuyện. Từ câu chuyện thành trải nghiệm. Từ trải nghiệm thành kết nối.",
+  vision: {
+    label: "Vision",
+    title: "Tầm nhìn",
+    description: "Trở thành đơn vị truyền thông và sáng tạo văn hóa kết nối di sản Việt Nam với công chúng đương đại, góp phần xây dựng hệ sinh thái nơi di sản tiếp tục được kể lại, phát triển và sống trong đời sống hôm nay.",
+  },
+  mission: {
+    label: "Mission",
+    title: "Sứ mệnh",
+    description: "Gìn giữ, diễn giải và phát triển giá trị di sản Việt Nam bằng nghiên cứu, công nghệ và sáng tạo; đồng hành cùng cộng đồng, doanh nghiệp và tổ chức để đưa văn hóa đến gần hơn với công chúng một cách có trách nhiệm.",
+  },
 };
 
 export const expertise = {
@@ -259,10 +269,6 @@ export const contact = {
   heading: "Hãy cùng tạo nên những dự án có giá trị.",
   description:
     "Bạn đang phát triển một dự án văn hóa, tìm kiếm chất liệu sáng tạo hay cần một đối tác triển khai? Hãy chia sẻ đề bài của bạn với GVN.",
-  cta: "Liên hệ hợp tác",
-  formCta: "Gửi yêu cầu hợp tác",
-  formNote:
-    "Thông tin của bạn được sử dụng để tiếp nhận và phản hồi yêu cầu hợp tác.",
 };
 
 export const company = {
@@ -278,7 +284,6 @@ export const company = {
 };
 
 export const seo = {
-  title: "GOVIETNAMEZE | Di sản, Công nghệ & Sáng tạo",
-  description:
-    "GOVIETNAMEZE cung cấp giải pháp tư vấn văn hóa, truyền thông sáng tạo, công nghệ và phát triển dự án di sản, kết nối giá trị văn hóa với công chúng đương đại.",
+  title: "GOVIETNAMEZE | Tư vấn văn hóa, truyền thông & sáng tạo",
+  description: hero.description,
 };

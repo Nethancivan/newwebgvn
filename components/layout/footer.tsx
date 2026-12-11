@@ -20,7 +20,7 @@ export function Footer() {
             </dl>
           </div>
           <nav className={styles.footerNav} id="footer-navigation" aria-label="Điều hướng cuối trang">
-            {navigation.map(({ label, href }) => <a key={href} href={href} lang="en">{label}</a>)}
+            {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <address className={styles.footerLinks}>
             <a href={`mailto:${company.email}`}>{company.email}</a>

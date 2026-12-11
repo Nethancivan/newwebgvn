@@ -20,7 +20,15 @@ const media = (name: string, small: number, large: number, height: number, alt: 
   alt,
 });
 
-export const heroMedia = media('hero', 640, 1080, 1620, 'Người thực hành nghi lễ hầu đồng trong trang phục thêu trên nền tối');
+const heroAsset = '/assets/brand/a0e944dd-2229-40ad-9067-57f5324cfa26';
+export const heroMedia = {
+  src: `${heroAsset}.webp`,
+  srcSet: `${heroAsset}-480.webp 480w, ${heroAsset}-640.webp 640w, ${heroAsset}.webp 1024w`,
+  sizes: '(max-width: 767px) 50vw, 400px',
+  width: 1024,
+  height: 1536,
+  alt: 'Người thực hành nghi lễ trong khăn phủ đỏ, nâng ba nén hương',
+};
 export const aboutMedia = media('about', 660, 1320, 880, 'Tượng mặc trang phục truyền thống bên ban thờ và lễ vật');
 
 export const projectMedia = {
