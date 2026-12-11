@@ -11,7 +11,7 @@ export function Header() {
           <BrandLogo eager alt="" />
         </a>
         <nav className={styles.desktopNav} aria-label="Điều hướng chính">
-          {navigation.map(({ href, label }) => <a key={href} href={href} lang="en">{label}</a>)}
+          {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <a className={`${styles.headerCta} button button-outline`} href={hero.contactCta.href}>
           {hero.contactCta.label} <Arrow />

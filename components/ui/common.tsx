@@ -38,17 +38,18 @@ export function EditorialImage({ image, sizes, eager = false }: {
   /* eslint-enable @next/next/no-img-element */
 }
 
-export function SectionHeading({ id, eyebrow, children, description }: {
+export function SectionHeading({ id, eyebrow, children, description, reveal = false }: {
   id: string;
   eyebrow: string;
   children: ReactNode;
   description?: string;
+  reveal?: boolean;
 }) {
   return (
     <header className="section-heading editorial-grid">
-      <p className="eyebrow" lang="en">{eyebrow}</p>
-      <h2 id={id} className="section-title">{children}</h2>
-      {description && <p className="section-description">{description}</p>}
+      <p className="eyebrow" lang="en" data-reveal={reveal ? 'up' : undefined}>{eyebrow}</p>
+      <h2 id={id} className="section-title" data-reveal={reveal ? 'up' : undefined} data-reveal-order={reveal ? 1 : undefined}>{children}</h2>
+      {description && <p className="section-description" data-reveal={reveal ? 'up' : undefined} data-reveal-order={reveal ? 2 : undefined}>{description}</p>}
     </header>
   );
 }

@@ -2,9 +2,10 @@ import type { CSSProperties } from "react";
 import { partners, type PartnerLogo } from "../../content/partners";
 import { partnersIntro } from "../../content/site";
 import styles from "./clients-partners.module.css";
+import { MarqueeMotion } from './marquee-motion';
 
 function LogoList({ logos, duplicate = false }: { logos: readonly PartnerLogo[]; duplicate?: boolean }) {
-  // Local WebP files are optimized in advance. The marquee has no JavaScript dependency.
+  // Local WebP files are optimized in advance; the server renders the complete list.
   /* eslint-disable @next/next/no-img-element */
   return (
     <ul
@@ -37,31 +38,15 @@ export function ClientsPartners() {
     <section id="partners" className={`section-space ${styles.section}`} aria-labelledby="partners-title" tabIndex={-1}>
       <div className={`container ${styles.heading}`}>
         <p className={`eyebrow ${styles.eyebrow}`} lang="en">{partnersIntro.eyebrow}</p>
-        <h2 className={`section-title ${styles.title}`} id="partners-title">
+        <h2 className={`section-title ${styles.title}`} id="partners-title" data-reveal="up">
           {partnersIntro.heading.split(/(?<=\.) /u).map((line, index) => (
             <span key={line}>{index > 0 && ' '}{line}</span>
           ))}
         </h2>
-        <p className={styles.description}>{partnersIntro.description}</p>
+        <p className={styles.description} data-reveal="up" data-reveal-order={1}>{partnersIntro.description}</p>
       </div>
 
-      <div className={styles.marquee}>
-        <input
-          className={styles.motionInput}
-          type="checkbox"
-          role="switch"
-          id="partner-motion"
-          aria-controls="partner-logo-band"
-          defaultChecked
-        />
-        <div className={`container ${styles.controls}`}>
-          <h3 id="partner-logo-title">{partnersIntro.logoHeading}</h3>
-          <label className={styles.motionLabel} htmlFor="partner-motion">
-            Chuyển động logo
-            <span className={styles.switch} aria-hidden="true" />
-          </label>
-        </div>
-        <div className={styles.band} id="partner-logo-band" role="group" aria-labelledby="partner-logo-title">
+      <MarqueeMotion heading={partnersIntro.logoHeading}>
           <div className={styles.window}>
             {rows.map((row) => (
               <div className={styles.row} key={row[0]?.file}>
@@ -75,8 +60,7 @@ export function ClientsPartners() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
+      </MarqueeMotion>
     </section>
   );
 }

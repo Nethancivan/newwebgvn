@@ -4,6 +4,7 @@ import { Hero } from '@/components/sections/hero';
 import { About, Approach, Expertise, SelectedWorks } from '@/components/sections/editorial';
 import { ClientsPartners } from '@/components/sections/clients-partners';
 import { Contact } from '@/components/sections/contact';
+import { SectionMotion } from '@/components/ui/section-motion';
 import { brandLogo } from '@/content/media';
 import { company, seo } from '@/content/site';
 import { siteUrl } from '@/content/site-url';
@@ -43,6 +44,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <SectionMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
     </>
   );
