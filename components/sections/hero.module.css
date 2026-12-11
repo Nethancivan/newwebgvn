@@ -23,8 +23,6 @@
 .title span:nth-child(2) { animation-delay: var(--stagger-delay); }
 .title span:last-child {
   color: var(--brand-primary);
-  /* The thin edge keeps the exact brand fill legible on the dark canvas. */
-  -webkit-text-stroke: clamp(1.15px, .024em, 1.8px) #aa98ff;
   animation-delay: calc(var(--stagger-delay) * 2);
 }
 .art {
@@ -70,5 +68,5 @@
 }
 
 @media (forced-colors: active) {
-  .title span:last-child { color: CanvasText; -webkit-text-stroke: 0; }
+  .title span:last-child { color: CanvasText; }
 }
