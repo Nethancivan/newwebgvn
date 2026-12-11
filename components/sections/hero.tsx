@@ -7,11 +7,13 @@ import styles from './hero.module.css';
 export function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-title" tabIndex={-1} className={styles.hero}>
-      <div className={`${styles.inner} container editorial-grid`}>
+      <div className={`${styles.inner} container`}>
         <p className={`eyebrow ${styles.kicker}`}><span aria-hidden="true" />{hero.eyebrow}</p>
-        <h1 id="hero-title" className={styles.title}>
-          {hero.heading.map((line, index) => <span key={line}>{index > 0 && ' '}{line}</span>)}
-        </h1>
+        <div className={styles.titleBox}>
+          <h1 id="hero-title" className={styles.title}>
+            {hero.heading.map((line, index) => <span key={line}>{index > 0 && ' '}{line}</span>)}
+          </h1>
+        </div>
         <div className={`hero-veil ${styles.art}`}>
           <DitherVeil {...heroMedia} />
         </div>

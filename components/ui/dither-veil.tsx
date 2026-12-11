@@ -114,6 +114,7 @@ export default function DitherVeil({ src, srcSet, sizes, alt, width, height }: P
           return;
         }
         cacheKey = key;
+        if (containerWidth !== viewWidth || containerHeight !== viewHeight || dpr !== resolution) stop();
         containerWidth = viewWidth;
         containerHeight = viewHeight;
         dpr = resolution;
@@ -230,6 +231,7 @@ export default function DitherVeil({ src, srcSet, sizes, alt, width, height }: P
     container.addEventListener('pointermove', move, { passive: true, signal: events.signal });
     container.addEventListener('pointerleave', leave, { passive: true, signal: events.signal });
     container.addEventListener('click', click, { signal: events.signal });
+    window.addEventListener('resize', prepare, { passive: true, signal: events.signal });
     document.addEventListener('visibilitychange', updateVisibility, { signal: events.signal });
     reducedMotion.addEventListener('change', updateMotion, { signal: events.signal });
 

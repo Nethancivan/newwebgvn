@@ -24,7 +24,7 @@ const heroAsset = '/assets/brand/a0e944dd-2229-40ad-9067-57f5324cfa26';
 export const heroMedia = {
   src: `${heroAsset}.webp`,
   srcSet: `${heroAsset}-480.webp 480w, ${heroAsset}-640.webp 640w, ${heroAsset}.webp 1024w`,
-  sizes: '(max-width: 767px) 50vw, 400px',
+  sizes: '(max-width: 767px) clamp(226px, 65vw, 364px), clamp(278px, 37.27vw, 520px)',
   width: 1024,
   height: 1536,
   alt: 'Người thực hành nghi lễ trong khăn phủ đỏ, nâng ba nén hương',

@@ -4,7 +4,8 @@
 .intro h2 { margin-block: 27px 24px; max-width: 11ch; font-size: clamp(47px, 6.05vw, 96px); text-wrap: initial; }
 .description { max-width: 40ch; color: #f0ebff; }
 
-.direct { grid-column: 8 / -1; display: grid; min-width: 0; font-style: normal; }
+.channels { grid-column: 8 / -1; min-width: 0; }
+.direct { display: grid; font-style: normal; }
 .direct a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -22,12 +23,23 @@
 .direct a:hover svg { transform: translate(2px, -2px); }
 .direct a:focus-visible { outline-color: var(--brand-yellow); }
 
+.social { margin-top: clamp(16px, 2vw, 26px); }
+.social ul { display: flex; gap: 8px; padding: 0; margin-block-start: 5px; margin-inline-start: -9px; list-style: none; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; }
+.social a:focus-visible { outline-color: var(--brand-yellow); outline-offset: 0; }
+.social img { width: 26px; height: 26px; object-fit: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .social img { transition: transform 200ms var(--motion-ease), opacity 200ms var(--motion-ease); }
+  .social a:hover img, .social a:focus-visible img { transform: translateY(-3px) scale(1.08); opacity: .86; }
+}
+
 @media (max-width: 1199px) {
   .intro { grid-column: 1 / 5; }
-  .direct { grid-column: 5 / -1; }
+  .channels { grid-column: 5 / -1; }
 }
 
 @media (max-width: 767px) {
-  .intro, .direct { grid-column: 1 / -1; }
+  .intro, .channels { grid-column: 1 / -1; }
   .intro h2 { font-size: clamp(40px, 10vw, 67px); }
 }
