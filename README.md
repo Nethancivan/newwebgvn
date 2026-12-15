@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Mở [trang phát triển](http://localhost:3000).
+Mở [trang tiếng Việt](http://localhost:3000/) hoặc [trang tiếng Anh](http://localhost:3000/en).
 
 ## Kiểm tra và chạy bản production
 
@@ -24,18 +24,19 @@ npm run start
 
 ## Cấu hình tên miền
 
-Canonical, Open Graph, dữ liệu có cấu trúc và sitemap dùng `https://www.govietnameze.vn/` từ `content/site-url.ts`. Các alias trong `next.config.ts` chuyển hướng 308 về tên miền chính khi request tới ứng dụng này. `/robots.txt` khai báo sitemap của tên miền chính.
+Canonical và Open Graph dùng `https://www.govietnameze.vn/` cho tiếng Việt và `https://www.govietnameze.vn/en` cho tiếng Anh. `content/site-url.ts` định nghĩa hai tuyến URL. Mỗi trang có `hreflang` cho cả hai ngôn ngữ, với `x-default` về trang tiếng Việt. Các alias trong `next.config.ts` chuyển hướng 308 về tên miền chính khi request tới ứng dụng. `/robots.txt` khai báo sitemap chứa cả hai trang.
 
-Khi có logo mark GVN chính thức, thay route `app/favicon.ico/route.ts` bằng favicon thật và khai báo các kích thước icon trong root metadata. Ảnh chia sẻ tĩnh nằm tại `public/og-image.jpg`.
+Ảnh chia sẻ tĩnh nằm tại `public/og-image-vi-v42.jpg` và `public/og-image-en-v42.jpg`. Cập nhật khai báo tương ứng trong `content/media.ts` khi đổi ảnh. Khi có biểu tượng GVN chính thức dạng vuông, cập nhật route `app/favicon.ico/route.ts`, metadata biểu tượng và `Organization.logo` trong `content/metadata.ts`.
 
 ## Cập nhật nội dung
 
 | Nội dung | Vị trí |
 | --- | --- |
-| Giới thiệu, tầm nhìn, sứ mệnh, ba trụ cột, 12 dịch vụ, dự án, quy trình và thông tin pháp nhân | `content/site.ts` |
-| Logo khách hàng và đối tác | `content/partners.ts` |
-| Kích thước, đường dẫn và alt text ảnh | `content/media.ts` |
-| Khai báo trang, metadata và tài nguyên SEO | `app/` |
+| Nội dung tiếng Việt, 12 dịch vụ, dự án, quy trình và thông tin pháp nhân | `content/site.ts` |
+| Nội dung tiếng Anh và từ điển theo ngôn ngữ | `content/en.ts`, `content/i18n.ts` |
+| Nhân sự và ảnh chân dung | `content/leadership.ts`, `public/assets/leadership/` |
+| Logo khách hàng, đối tác và dữ liệu ảnh | `content/partners.ts`, `content/media.ts` |
+| Tuyến trang, metadata và tài nguyên SEO | `app/`, `content/metadata.ts` |
 | Bố cục, các section và thành phần tương tác | `components/` |
 | Tệp logo, hình dự án và font dùng trên web | `public/assets/` |
 
@@ -45,4 +46,4 @@ Cập nhật nội dung và đường dẫn tài nguyên cùng lúc khi thay hì
 
 Khách truy cập có thể mở ứng dụng email để viết thư đến `contact@govietnameze.vn` hoặc gọi số `0356437530` từ mục Liên hệ.
 
-Xem [báo cáo cập nhật V3](./IMPLEMENTATION_REPORT_V3.md) để biết thay đổi giao diện, nguồn ảnh Hero và kết quả kiểm thử.
+Xem [báo cáo cập nhật V4.2](./IMPLEMENTATION_REPORT_V4.2.md) để biết các thay đổi và kết quả kiểm thử.

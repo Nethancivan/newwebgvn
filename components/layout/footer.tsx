@@ -1,35 +1,36 @@
-import { company, navigation } from '@/content/site';
+import { company } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import { Arrow, BrandLogo } from '@/components/ui/common';
 import styles from './layout.module.css';
 
-export function Footer() {
-  const year = new Intl.DateTimeFormat('vi', { year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format();
+export function Footer({ copy: { footer, navigation, labels, seo } }: { copy: Dictionary }) {
+  const year = new Intl.DateTimeFormat(seo.language, { year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format();
 
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.footerGrid}>
-          <a href="#hero" className={styles.footerBrand} aria-label="GOVIETNAMEZE, đầu trang"><BrandLogo alt="" /></a>
+          <a href="#hero" className={styles.footerBrand} aria-label={labels.brandTop}><BrandLogo alt="" /></a>
           <div className={styles.legal}>
-            <p className={styles.legalName}>{company.legalName}</p>
+            <p className={styles.legalName}>{footer.name}</p>
             <dl>
-              <div><dt>Tên quốc tế</dt><dd lang="en">{company.internationalName}</dd></div>
-              <div><dt>Tên viết tắt</dt><dd>{company.shortName}</dd></div>
-              <div><dt>Mã số thuế</dt><dd>{company.taxCode}</dd></div>
-              <div><dt>Địa chỉ</dt><dd>{company.address}</dd></div>
+              {footer.international && <div><dt>{footer.international}</dt><dd lang="en">{company.internationalName}</dd></div>}
+              <div><dt>{footer.short}</dt><dd>{company.shortName}</dd></div>
+              <div><dt>{footer.tax}</dt><dd>{company.taxCode}</dd></div>
+              <div><dt>{footer.addressLabel}</dt><dd>{footer.address}</dd></div>
             </dl>
           </div>
-          <nav className={styles.footerNav} id="footer-navigation" aria-label="Điều hướng cuối trang">
+          <nav className={styles.footerNav} id="footer-navigation" aria-label={labels.footerNav}>
             {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <address className={styles.footerLinks}>
             <a href={`mailto:${company.email}`}>{company.email}</a>
-            <a href={`tel:${company.phoneInternational}`}>{company.phone}</a>
+            <a href={`tel:${company.phoneInternational}`}>{footer.phone}</a>
           </address>
         </div>
         <div className={styles.footerBottom}>
-          <small lang="en">© {year} {company.name}. All rights reserved.</small>
-          <a href="#hero">Về đầu trang <Arrow /></a>
+          <small>© {year} {company.name}. {footer.rights}</small>
+          <a href="#hero">{labels.toTop} <Arrow /></a>
         </div>
       </div>
     </footer>

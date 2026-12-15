@@ -3,7 +3,7 @@ export const navigation = [
   { label: "Dịch vụ", href: "#expertise" },
   { label: "Dự án", href: "#works" },
   { label: "Liên hệ", href: "#contact" },
-] as const;
+];
 
 export const hero = {
   eyebrow: "DI SẢN / CÔNG NGHỆ / SÁNG TẠO",
@@ -49,7 +49,7 @@ type Service = {
   deliverables: string;
 };
 
-type Pillar = {
+export type Pillar = {
   id: "heritage" | "technology" | "creativity";
   number: string;
   title: string;
@@ -58,7 +58,7 @@ type Pillar = {
   services: readonly Service[];
 };
 
-export const pillars: readonly Pillar[] = [
+export const pillars = [
   {
     id: "heritage",
     number: "01",
@@ -185,7 +185,9 @@ export const pillars: readonly Pillar[] = [
       },
     ],
   },
-];
+] as const satisfies readonly Pillar[];
+
+export type ServiceId = (typeof pillars)[number]['services'][number]['id'];
 
 export const works = {
   eyebrow: "03 / SELECTED WORKS",
@@ -194,7 +196,7 @@ export const works = {
     "Khám phá các dự án GVN phát triển và đồng hành, từ nghiên cứu văn hóa đến truyền thông, sáng tạo và trải nghiệm.",
 };
 
-type Project = {
+export type Project = {
   id: "dan-choi-dan-ca" | "go-chau-thien-hoi";
   title: string;
   year: string;
@@ -254,10 +256,10 @@ export const approachSteps = [
     description:
       "Phối hợp sản xuất, truyền thông, tổ chức trải nghiệm và đánh giá kết quả theo mục tiêu.",
   },
-] as const;
+];
 
 export const partnersIntro = {
-  eyebrow: "05 / CLIENTS & PARTNERS",
+  eyebrow: "06 / CLIENTS & PARTNERS",
   heading: "Kết nối chuyên môn. Cùng tạo giá trị.",
   description:
     "GVN kết nối nhà nghiên cứu, chuyên gia, nghệ nhân, cộng đồng thực hành và các đối tác sáng tạo để xây dựng giải pháp phù hợp với từng dự án.",
@@ -265,7 +267,7 @@ export const partnersIntro = {
 };
 
 export const contact = {
-  eyebrow: "06 / CONTACT",
+  eyebrow: "07 / CONTACT",
   heading: "Hãy cùng tạo nên những dự án có giá trị.",
   description:
     "Bạn đang phát triển một dự án văn hóa, tìm kiếm chất liệu sáng tạo hay cần một đối tác triển khai? Hãy chia sẻ đề bài của bạn với GVN.",
@@ -298,11 +300,10 @@ export const company = {
 };
 
 export const seo = {
-  language: 'vi-VN',
+  language: 'vi',
   locale: 'vi_VN',
-  title: 'GOVIETNAMEZE | Truyền thông sáng tạo di sản',
+  title: 'GOVIETNAMEZE | Tư vấn văn hóa & Truyền thông sáng tạo',
   description: 'GOVIETNAMEZE cung cấp giải pháp tư vấn văn hóa, chiến lược truyền thông, phát triển dự án di sản, sản xuất nội dung và ứng dụng công nghệ sáng tạo.',
-  openGraphTitle: 'GOVIETNAMEZE | Di sản. Công nghệ. Sáng tạo.',
-  twitterTitle: 'GOVIETNAMEZE — Di sản. Công nghệ. Sáng tạo.',
+  openGraphTitle: 'GOVIETNAMEZE — Di sản. Công nghệ. Sáng tạo.',
   socialDescription: 'Kết nối giá trị di sản với công chúng đương đại thông qua nghiên cứu, chiến lược, sáng tạo và công nghệ.',
 };

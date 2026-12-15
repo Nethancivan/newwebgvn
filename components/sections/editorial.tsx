@@ -1,9 +1,9 @@
-import { about, approach, approachSteps, expertise, pillars, projects, works } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import { aboutMedia, projectMedia } from '@/content/media';
 import { Arrow, EditorialImage, SectionHeading } from '@/components/ui/common';
 import styles from './editorial.module.css';
 
-export function About() {
+export function About({ copy: { about, images } }: { copy: Dictionary }) {
   return (
     <section id="about" className={`section-space ${styles.about}`} aria-labelledby="about-title" tabIndex={-1}>
       <div className="container">
@@ -12,7 +12,7 @@ export function About() {
         </SectionHeading>
         <div className={`${styles.aboutStory} editorial-grid`}>
           <figure className={styles.aboutImage} data-reveal="image">
-            <EditorialImage image={aboutMedia} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 62vw, 880px" />
+            <EditorialImage image={{ ...aboutMedia, alt: images.about }} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 62vw, 880px" />
           </figure>
           <p className={styles.statement} data-reveal="up" data-reveal-order={1}>{about.statement.split(/(?<=\.) /u).map((line, index) => (
             <span key={line}>{index > 0 && ' '}{line}</span>
@@ -20,8 +20,8 @@ export function About() {
         </div>
         <div className={styles.values}>
           {[about.vision, about.mission].map(({ label, title, description }, index) => (
-            <div className={styles.value} key={label} data-reveal="up" data-reveal-order={index}>
-              <p className="eyebrow" lang="en">{label}</p>
+            <div className={styles.value} key={title} data-reveal="up" data-reveal-order={index}>
+              {label && <p className="eyebrow" lang="en">{label}</p>}
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
@@ -32,7 +32,7 @@ export function About() {
   );
 }
 
-export function Expertise() {
+export function Expertise({ copy: { expertise, pillars, labels } }: { copy: Dictionary }) {
   return (
     <section id="expertise" className={`section-space ${styles.expertise}`} aria-labelledby="expertise-title" tabIndex={-1}>
       <div className="container">
@@ -58,7 +58,7 @@ export function Expertise() {
                       </summary>
                       <div className={styles.serviceBody}>
                         <p>{service.description}</p>
-                        <p><strong>Đầu ra tham khảo</strong> {service.deliverables}</p>
+                        <p><strong>{labels.deliverables}</strong> {service.deliverables}</p>
                       </div>
                     </details>
                     <p className={styles.mobileServiceDescription}>{service.description}</p>
@@ -74,7 +74,7 @@ export function Expertise() {
   );
 }
 
-export function SelectedWorks() {
+export function SelectedWorks({ copy: { works, projects, images, labels } }: { copy: Dictionary }) {
   return (
     <section id="works" className={`section-space ${styles.works}`} aria-labelledby="works-title" tabIndex={-1}>
       <div className="container">
@@ -83,14 +83,14 @@ export function SelectedWorks() {
           {projects.filter((project) => project.published).map((project) => (
             <article key={project.id} className={`${styles.project} editorial-grid`}>
               <figure className={styles.projectImage} data-reveal="image">
-                <EditorialImage image={projectMedia[project.id]} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 58vw, 880px" />
+                <EditorialImage image={{ ...projectMedia[project.id], alt: images[project.id] }} sizes="(max-width: 767px) 90vw, (max-width: 1199px) 58vw, 880px" />
               </figure>
               <div className={styles.projectText} data-reveal="up" data-reveal-order={1}>
                 <p className={styles.projectYear}>{project.year}</p>
                 <h3>{project.title}</h3>
                 <p className={styles.projectRole}>{project.role}</p>
                 <p>{project.summary}</p>
-                {project.url && <a className="text-link" href={project.url}>Xem dự án <Arrow /></a>}
+                {project.url && <a className="text-link" href={project.url}>{labels.viewProject} <Arrow /></a>}
               </div>
             </article>
           ))}
@@ -100,7 +100,7 @@ export function SelectedWorks() {
   );
 }
 
-export function Approach() {
+export function Approach({ copy: { approach, approachSteps, seo } }: { copy: Dictionary }) {
   return (
     <section id="approach" className="section-space" aria-labelledby="approach-title" tabIndex={-1}>
       <div className="container">
@@ -109,7 +109,7 @@ export function Approach() {
           {approachSteps.map((step, index) => (
             <li key={step.number} className={styles.step} data-reveal="up" data-reveal-order={index}>
               <span className={styles.stepNumber} aria-hidden="true">{step.number}</span>
-              <p lang="en" className="eyebrow">{step.titleEn}</p>
+              {seo.language === 'vi' && <p lang="en" className="eyebrow">{step.titleEn}</p>}
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </li>

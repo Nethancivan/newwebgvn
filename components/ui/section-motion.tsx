@@ -31,7 +31,7 @@ export function SectionMotion() {
         ] : [
           { opacity: .84, transform: `translateY(${distance})` },
           { opacity: 1, transform: 'none' },
-        ], { duration: image ? imageDuration : duration, delay, easing });
+        ], { duration: image || target.dataset.reveal === 'profile' ? imageDuration : duration, delay, easing });
 
         animations.add(animation);
         animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));

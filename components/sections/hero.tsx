@@ -1,10 +1,10 @@
-import { hero } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import { heroMedia } from '@/content/media';
 import { Arrow } from '@/components/ui/common';
 import DitherVeil from '@/components/ui/dither-veil';
 import styles from './hero.module.css';
 
-export function Hero() {
+export function Hero({ copy: { hero, labels, images } }: { copy: Dictionary }) {
   return (
     <section id="hero" aria-labelledby="hero-title" tabIndex={-1} className={styles.hero}>
       <div className={`${styles.inner} container`}>
@@ -15,7 +15,7 @@ export function Hero() {
           </h1>
         </div>
         <div className={`hero-veil ${styles.art}`}>
-          <DitherVeil {...heroMedia} />
+          <DitherVeil {...heroMedia} alt={images.hero} />
         </div>
         <div className={styles.support}>
           <p>{hero.description}</p>
@@ -25,7 +25,7 @@ export function Hero() {
           </div>
         </div>
         <div className={styles.baseline}>
-          <a href="#about" className={styles.scrollLink}><Arrow direction="down" /> Cuộn để khám phá</a>
+          <a href="#about" className={styles.scrollLink}><Arrow direction="down" /> {labels.scroll}</a>
         </div>
       </div>
     </section>

@@ -1,18 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { hero, navigation } from '@/content/site';
+import type { Dictionary } from '@/content/i18n';
 import { Arrow } from '@/components/ui/common';
 import styles from './layout.module.css';
 
-export function MobileMenu() {
+export function MobileMenu({ navigation, contactCta, labels }: {
+  navigation: Dictionary['navigation'];
+  contactCta: Dictionary['hero']['contactCta'];
+  labels: Dictionary['labels']['menu'];
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const anchor = useRef<string | undefined>(undefined);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 768px)');
+    const desktop = window.matchMedia('(min-width: 960px)');
     function resize(event: MediaQueryListEvent) {
       if (event.matches && dialog.current?.open) dialog.current.close();
     }
@@ -44,24 +48,24 @@ export function MobileMenu() {
 
   return (
     <div className={styles.mobileMenu}>
-      <button ref={trigger} className={styles.menuToggle} type="button" aria-label="Mở menu"
+      <button ref={trigger} className={styles.menuToggle} type="button" aria-label={labels.open}
         aria-expanded={open} aria-controls="mobile-navigation" onClick={openMenu}>
         <span /><span />
       </button>
-      <dialog ref={dialog} id="mobile-navigation" aria-label="Menu chính" className={styles.dialog} onClose={afterClose}>
+      <dialog ref={dialog} id="mobile-navigation" aria-label={labels.title} className={styles.dialog} onClose={afterClose}>
         <div className={`${styles.menuInner} container`}>
-          <button className={styles.menuClose} type="button" onClick={() => closeMenu()} aria-label="Đóng menu">×</button>
-          <nav aria-label="Điều hướng trên thiết bị di động">
+          <button className={styles.menuClose} type="button" onClick={() => closeMenu()} aria-label={labels.close}>×</button>
+          <nav aria-label={labels.nav}>
             {navigation.map(({ href, label }) => (
               <a key={href} href={href} onClick={() => closeMenu(href)}>{label}<Arrow /></a>
             ))}
           </nav>
-          <a className="button button-yellow" href={hero.contactCta.href} onClick={() => closeMenu(hero.contactCta.href)}>
-            {hero.contactCta.label} <Arrow />
+          <a className="button button-yellow" href={contactCta.href} onClick={() => closeMenu(contactCta.href)}>
+            {contactCta.label} <Arrow />
           </a>
         </div>
       </dialog>
-      <noscript><a className={styles.noScriptMenu} href="#footer-navigation">Điều hướng ↓</a></noscript>
+      <noscript><a className={styles.noScriptMenu} href="#footer-navigation">{labels.fallback}</a></noscript>
     </div>
   );
 }

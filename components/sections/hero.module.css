@@ -22,7 +22,7 @@
 .title span { display: block; white-space: nowrap; animation: arrive var(--motion-slow) var(--motion-ease) both; }
 .title span:nth-child(2) { animation-delay: var(--stagger-delay); }
 .title span:last-child {
-  color: var(--brand-primary);
+  color: #8065ff;
   animation-delay: calc(var(--stagger-delay) * 2);
 }
 .art {

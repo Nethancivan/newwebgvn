@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import styles from './clients-partners.module.css';
 
-export function MarqueeMotion({ heading, children }: { heading: string; children: ReactNode }) {
+export function MarqueeMotion({ heading, pauseLabel, resumeLabel, children }: {
+  heading: string;
+  pauseLabel: string;
+  resumeLabel: string;
+  children: ReactNode;
+}) {
   const band = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
@@ -30,7 +35,7 @@ export function MarqueeMotion({ heading, children }: { heading: string; children
     };
   }, []);
 
-  const action = paused ? 'Tiếp tục dải logo' : 'Tạm dừng dải logo';
+  const action = paused ? resumeLabel : pauseLabel;
 
   return (
     <div className={styles.marquee} data-enhanced={ready || undefined} data-running={visible && !paused}>
