@@ -58,6 +58,8 @@
 .project:nth-child(even) .projectText { grid-column: 1 / 6; padding-inline: 0 clamp(8px, 2vw, 32px); }
 .projectYear { color: var(--brand-yellow); font-size: 13px; font-weight: 700; }
 .projectText h3 { margin-block: 11px 13px; max-width: 10ch; font: 600 clamp(38px, 4.5vw, 72px)/1 var(--font-display); letter-spacing: -.054em; text-wrap: balance; }
+.projectText .projectTitleWithSubtitle { max-width: none; font-size: clamp(30px, 3.2vw, 52px); }
+.projectTitleWithSubtitle span { display: block; }
 .projectText p:not(.projectYear) { max-width: 34ch; color: #e0dce6; }
 .projectText .projectRole { margin-bottom: 13px; color: var(--text-light); font-weight: 700; }
 .projectText a { margin-top: 15px; }

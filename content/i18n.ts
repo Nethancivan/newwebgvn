@@ -13,6 +13,7 @@ const vi = {
     about: 'Tượng mặc trang phục truyền thống bên ban thờ và lễ vật',
     'dan-choi-dan-ca': 'Các nghệ sĩ trên sân khấu Dân Chơi Dân Ca',
     'go-chau-thien-hoi': 'Người tham gia nghi lễ trong không gian thờ tự tại Gõ Chầu Thiên Hội',
+    'art-aquarium': 'Các bể trưng bày phát sáng trong không gian triển lãm ART AQUARIUM',
     portrait: 'Chân dung',
     partners: {} as Record<string, string>,
   },
@@ -72,6 +73,7 @@ const en: Dictionary = {
     about: 'Statue in traditional dress beside an altar and offerings',
     'dan-choi-dan-ca': 'Performers on stage at Dân Chơi Dân Ca',
     'go-chau-thien-hoi': 'Participants in a worship space during Gõ Chầu Thiên Hội',
+    'art-aquarium': 'Illuminated display tanks inside the ART AQUARIUM exhibition',
     portrait: 'Portrait of',
     partners: {
       'hoi-di-san-van-hoa-viet-nam.webp': 'Vietnam Cultural Heritage Association',

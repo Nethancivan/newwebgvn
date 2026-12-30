@@ -87,7 +87,11 @@ export function SelectedWorks({ copy: { works, projects, images, labels } }: { c
               </figure>
               <div className={styles.projectText} data-reveal="up" data-reveal-order={1}>
                 <p className={styles.projectYear}>{project.year}</p>
-                <h3>{project.title}</h3>
+                <h3 className={project.title.includes(' — ') ? styles.projectTitleWithSubtitle : undefined}>
+                  {project.title.split(/(?<= —) /).map((line, index) => (
+                    <span key={line}>{index > 0 && ' '}{line}</span>
+                  ))}
+                </h3>
                 <p className={styles.projectRole}>{project.role}</p>
                 <p>{project.summary}</p>
                 {project.url && <a className="text-link" href={project.url}>{labels.viewProject} <Arrow /></a>}

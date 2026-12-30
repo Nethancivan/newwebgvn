@@ -30,4 +30,6 @@ export const partners: readonly PartnerLogo[] = [
   { file: "vmas.webp", alt: "VMAS", width: 176, height: 176 },
   { file: "unesco.webp", alt: "UNESCO", width: 237, height: 176 },
   { file: "pmc-entertainment.webp", alt: "PMC Entertainment", width: 267, height: 176 },
+  { file: "gigamall.webp", alt: "GIGAMALL", width: 304, height: 82 },
+  { file: "quickom.webp", alt: "QUICKOM", width: 292, height: 93 },
 ];

@@ -197,7 +197,7 @@ export const works = {
 };
 
 export type Project = {
-  id: "dan-choi-dan-ca" | "go-chau-thien-hoi";
+  id: "dan-choi-dan-ca" | "go-chau-thien-hoi" | "art-aquarium";
   title: string;
   year: string;
   role: string;
@@ -223,6 +223,15 @@ export const projects: readonly Project[] = [
     role: "Dự án truyền thông di sản",
     summary:
       "Kết nối công chúng trẻ với thực hành tín ngưỡng thờ Mẫu thông qua nội dung số, triển lãm và trải nghiệm văn hóa.",
+    published: true,
+  },
+  {
+    id: "art-aquarium",
+    title: "ART AQUARIUM — NƯỚC NON NGÀN DẶM",
+    year: "2026",
+    role: "Tham vấn văn hóa & di sản",
+    summary:
+      "Tham vấn nội dung văn hóa, định hướng diễn giải di sản và đề xuất giải pháp trải nghiệm, góp phần kết nối giá trị văn hóa Việt Nam với nghệ thuật trình chiếu đương đại.",
     published: true,
   },
 ];

@@ -34,6 +34,7 @@ export const aboutMedia = media('about', 660, 1320, 880, 'Tượng mặc trang p
 export const projectMedia = {
   'dan-choi-dan-ca': media('dan-choi-dan-ca', 680, 1350, 900, 'Các nghệ sĩ trên sân khấu Dân Chơi Dân Ca'),
   'go-chau-thien-hoi': media('go-chau-thien-hoi', 680, 1360, 904, 'Người tham gia nghi lễ trong không gian thờ tự tại Gõ Chầu Thiên Hội'),
+  'art-aquarium': media('art-aquarium', 680, 1360, 850, 'Các bể trưng bày phát sáng trong không gian triển lãm ART AQUARIUM'),
 };
 
 const socialImageSize = { width: 1200, height: 630, type: 'image/jpeg' };

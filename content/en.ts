@@ -117,6 +117,10 @@ const english = {
     "go-chau-thien-hoi": {
       "role": "Heritage communication project",
       "summary": "Connecting young audiences with the practice of Mother Goddess worship through digital content, exhibitions, and cultural experiences."
+    },
+    "art-aquarium": {
+      "role": "Cultural & Heritage Consulting",
+      "summary": "Providing cultural consultation, heritage interpretation, and experience design recommendations to connect Vietnamese cultural values with contemporary immersive art."
     }
   },
   "approach": {
